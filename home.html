@@ -1,4 +1,3 @@
-    
 <!DOCTYPE html>
 <html lang="ne">
 <head>
@@ -48,7 +47,6 @@
 
         /* Header CSS */
         .header { 
-            position: relative;
             width: 100%;
             padding-top: 15px;
             padding-bottom: 5px;
@@ -70,49 +68,6 @@
             margin-top: 6px; 
             margin-bottom: 0;
             font-weight: bold; 
-        }
-
-        /* माथि दायाँ कुनामा देखिने सानो नोटिफिकेसन चिन्ह/इमोजी */
-        .mini-notice-trigger {
-            position: fixed;
-            top: 22px;
-            right: 22px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid rgba(211, 47, 47, 0.25);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            cursor: pointer;
-            z-index: 1500;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            font-family: 'Mukta', 'Arial', sans-serif;
-        }
-        .mini-notice-trigger.visible {
-            display: flex;
-            animation: badgePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .mini-notice-trigger:active {
-            transform: scale(0.9);
-        }
-        .mini-notice-trigger::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #d32f2f;
-        }
-
-        @keyframes badgePop {
-            0% { transform: scale(0.2); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
         }
 
         /* ट्याब स्विच गर्ने सेक्सन */
@@ -174,7 +129,7 @@
             display: none;
         }
 
-        /* प्रत्येक साइडको प्यानल (फ्रेम भित्र रहने) */
+        /* प्रत्येक साइडको प्यानल (फ्रेम भित् रहने) */
         .side-panel {
             flex: 0 0 100%;
             width: 100%;
@@ -210,105 +165,9 @@
         }
 
         .footer { margin-top: auto; padding: 20px; color: #999; font-size: 12px; text-align: center; }
-
-        /* बीचमा देखिने नोटिफिकेसन पपअप */
-        .notice-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 9999;
-            backdrop-filter: blur(2px);
-            opacity: 1;
-            transition: opacity 0.45s ease, background 0.45s ease;
-        }
-        .notice-overlay.hidden {
-            display: none;
-        }
-        .notice-overlay.fading {
-            background: rgba(0, 0, 0, 0);
-            opacity: 0;
-        }
-
-        .notice-box {
-            width: 100%;
-            max-width: 390px;
-            background: #fcfbf7;
-            color: #222;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            font-family: 'Mukta', 'Arial', sans-serif;
-            transform: translate(0, 0) scale(1);
-            opacity: 1;
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
-        }
-
-        .notice-box.opening {
-            animation: openFromTopRight 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        @keyframes openFromTopRight {
-            0% {
-                transform: translate(38vw, -42vh) scale(0.12);
-                opacity: 0.2;
-            }
-            100% {
-                transform: translate(0, 0) scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* Okay थिच्दा Zoom-in हुँदै माथि दायाँ कुनामा जाने एनिमेसन */
-        .notice-box.zoom-to-corner {
-            transform: translate(38vw, -42vh) scale(0.08);
-            opacity: 0;
-        }
-
-        .notice-header {
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.9px;
-            color: #c62828;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-        .notice-body p {
-            font-size: 17px;
-            line-height: 1.75;
-            font-weight: 600;
-            margin: 0;
-            text-align: justify;
-        }
-        .notice-footer {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 18px;
-        }
-        .notice-ok-btn {
-            background: #222;
-            color: #fff;
-            border: none;
-            padding: 8px 22px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: 'Mukta', sans-serif;
-        }
-        .notice-ok-btn:active {
-            transform: scale(0.97);
-        }
     </style>
 </head>
 <body oncontextmenu="return false;">
-
-    <!-- माथि दायाँ कुनामा देखिने सानो चिन्ह (Okay थिचेपछि मात्र देखिन्छ) -->
-    <button type="button" id="miniNoticeBtn" class="mini-notice-trigger" onclick="openNoticeModal()" title="सन्देश हेर्नुहोस्">💌</button>
 
     <!-- स्टिकी हुने भाग (प्रोफाइल र ट्याब बटनहरू) -->
     <div class="sticky-wrapper">
@@ -386,19 +245,6 @@
 
     <div class="footer">2026 अधिराज | सुजना श्रेष्ठको लागि</div>
 
-    <!-- बीचमा देखिने नोटिफिकेसन पपअप -->
-    <div id="customNoticeOverlay" class="notice-overlay">
-        <div id="customNoticeBox" class="notice-box">
-            <div class="notice-header">NOTICE. 01:38 AM</div>
-            <div class="notice-body">
-                <p>तिमीलाई नै धेरै याद गर्दै थिए । मैले पुराना WhatsApp को chat सबै पढ्दै थिए र गल्ती मेरो नै छ। मलाई खाली अनावश्यक कुराले तिमीलाई disturb गर्दा रहेछु । i am extremely sorry . दोहोरिया हाम्रो कुरा नहोस् । तर मेरो सबै गल्तीको लागि माफी चाहन्छु। 🥹</p>
-            </div>
-            <div class="notice-footer">
-                <button type="button" class="notice-ok-btn" onclick="closeNoticeModal()">Okay</button>
-            </div>
-        </div>
-    </div>
-
     <script>
         const container = document.getElementById('swipeContainer');
         const btnA = document.getElementById('btn-a');
@@ -427,41 +273,6 @@
                 btnA.classList.remove('active');
             }
         });
-
-        // नोटिफिकेसन स्टेट (Okay थिचेपछि फेरि खोल्दा बीचमा नआउने)
-        const NOTICE_STATE_KEY = 'adhiraj_home_notice_v2';
-        const overlay = document.getElementById('customNoticeOverlay');
-        const box = document.getElementById('customNoticeBox');
-        const miniBtn = document.getElementById('miniNoticeBtn');
-
-        window.addEventListener('DOMContentLoaded', () => {
-            if (localStorage.getItem(NOTICE_STATE_KEY) === 'minimized') {
-                overlay.classList.add('hidden');
-                miniBtn.classList.add('visible');
-            }
-        });
-
-        function closeNoticeModal() {
-            localStorage.setItem(NOTICE_STATE_KEY, 'minimized');
-            box.classList.remove('opening');
-            box.classList.add('zoom-to-corner');
-            overlay.classList.add('fading');
-
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                overlay.classList.remove('fading');
-                box.classList.remove('zoom-to-corner');
-                miniBtn.classList.add('visible');
-            }, 480);
-        }
-
-        function openNoticeModal() {
-            overlay.classList.remove('hidden', 'fading');
-            box.classList.remove('zoom-to-corner', 'opening');
-            void box.offsetWidth; // एनिमेसन रिसेट गर्न
-            box.classList.add('opening');
-        }
     </script>
 </body>
 </html>
-
