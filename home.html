@@ -1,6 +1,5 @@
-    
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,454 +13,92 @@
     <link rel="apple-touch-icon" href="app-logo.png">
 
     <style>
-        body { 
-            background: #fcfbf7; 
-            font-family: 'Georgia', serif; 
-            margin: 0; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            min-height: 100vh; 
-            overflow-x: hidden;
-            -webkit-user-select: none; 
-            user-select: none; 
-            animation: fadeInPage 0.8s ease-in; 
-        }
-
-        @keyframes fadeInPage {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* स्टिकी कन्टेनर (प्रोफाइल र ट्याबहरू सधैं माथि स्थिर रहने) */
-        .sticky-wrapper {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #fcfbf7;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-        }
-
-        /* Header CSS */
-        .header { 
-            position: relative;
-            width: 100%;
-            padding-top: 15px;
-            padding-bottom: 5px;
-            text-align: center; 
-        }
-        
-        .header img { 
-            width: 100px; 
-            height: 100px; 
-            border-radius: 50%; 
-            border: 3px solid #fff; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
-            object-fit: cover; 
-        }
-        
-        .header h1 { 
-            color: #4a3728; 
-            font-size: 20px; 
-            margin-top: 6px; 
-            margin-bottom: 0;
-            font-weight: bold; 
-        }
-
-        /* माथि दायाँ कुनामा देखिने सानो नोटिफिकेसन चिन्ह/इमोजी */
-        .mini-notice-trigger {
-            position: fixed;
-            top: 22px;
-            right: 22px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid rgba(211, 47, 47, 0.25);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            cursor: pointer;
-            z-index: 1500;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            font-family: 'Mukta', 'Arial', sans-serif;
-        }
-        .mini-notice-trigger.visible {
-            display: flex;
-            animation: badgePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .mini-notice-trigger:active {
-            transform: scale(0.9);
-        }
-        .mini-notice-trigger::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #d32f2f;
-        }
-
-        @keyframes badgePop {
-            0% { transform: scale(0.2); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* ट्याब स्विच गर्ने सेक्सन */
-        .tab-container {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            width: 100%;
-            max-width: 400px;
-            margin-top: 10px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 8px;
-            background: #fcfbf7;
-        }
-
-        .tab-btn {
-            background: none;
-            border: none;
-            font-size: 15px;
-            font-weight: bold;
-            font-family: 'Georgia', serif;
-            color: #888;
-            cursor: pointer;
-            padding: 5px 10px;
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .tab-btn.active {
-            color: #d32f2f;
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background-color: #d32f2f;
-            border-radius: 2px;
-        }
-
-        /* तेर्सो स्वाइप (Horizontal Swipe) गर्ने मुख्य कन्टेनर */
-        .swipe-container {
-            display: flex;
-            width: 100%;
-            max-width: 400px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            margin-top: 15px;
-            padding-bottom: 20px;
-        }
-
-        .swipe-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* प्रत्येक साइडको प्यानल (फ्रेम भित्र रहने) */
-        .side-panel {
-            flex: 0 0 100%;
-            width: 100%;
+        * {
             box-sizing: border-box;
-            padding: 0 5%;
-            scroll-snap-align: start;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .diary-card { 
-            position: relative;
-            background: white; 
-            padding: 15px 10px; 
-            border-radius: 10px; 
-            text-decoration: none; 
-            display: block; 
-            border-left: 4px solid #d32f2f; 
-            box-shadow: 0 5px 12px rgba(0,0,0,0.05); 
-            text-align: center; 
-            transition: 0.2s; 
-        }
-        .diary-card:active { transform: scale(0.98); }
-        .diary-card h2 { color: #2c3e50; font-size: 16px; margin: 0; } 
-        .diary-card p { color: #d32f2f; font-size: 11px; margin-top: 5px; font-weight: bold; }
-
-        .video-btn {
-            border-left: 4px solid #4a3728;
-        }
-        .video-btn p {
-            color: #4a3728;
-        }
-
-        .footer { margin-top: auto; padding: 20px; color: #999; font-size: 12px; text-align: center; }
-
-        /* बीचमा देखिने नोटिफिकेसन पपअप */
-        .notice-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 9999;
-            backdrop-filter: blur(2px);
-            opacity: 1;
-            transition: opacity 0.45s ease, background 0.45s ease;
-        }
-        .notice-overlay.hidden {
-            display: none;
-        }
-        .notice-overlay.fading {
-            background: rgba(0, 0, 0, 0);
-            opacity: 0;
-        }
-
-        .notice-box {
-            width: 100%;
-            max-width: 390px;
-            background: #fcfbf7;
-            color: #222;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            font-family: 'Mukta', 'Arial', sans-serif;
-            transform: translate(0, 0) scale(1);
-            opacity: 1;
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
-        }
-
-        .notice-box.opening {
-            animation: openFromTopRight 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        @keyframes openFromTopRight {
-            0% {
-                transform: translate(38vw, -42vh) scale(0.12);
-                opacity: 0.2;
-            }
-            100% {
-                transform: translate(0, 0) scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* Okay थिच्दा Zoom-in हुँदै माथि दायाँ कुनामा जाने एनिमेसन */
-        .notice-box.zoom-to-corner {
-            transform: translate(38vw, -42vh) scale(0.08);
-            opacity: 0;
-        }
-
-        .notice-header {
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.9px;
-            color: #c62828;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-        .notice-body p {
-            font-size: 17px;
-            line-height: 1.75;
-            font-weight: 600;
             margin: 0;
-            text-align: justify;
+            padding: 0;
         }
-        .notice-footer {
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #fcfbf7;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
             display: flex;
-            justify-content: flex-end;
-            margin-top: 18px;
+            justify-content: center;
+            align-items: center;
+            padding: 3vh 4vw;
+            text-align: center;
         }
-        .notice-ok-btn {
-            background: #222;
-            color: #fff;
-            border: none;
-            padding: 8px 22px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: 'Mukta', sans-serif;
+
+        .fullscreen-box {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        .notice-ok-btn:active {
-            transform: scale(0.97);
+
+        .typing-text {
+            color: #4a3728;
+            /* स्क्रिनको उचाइ र चौडाइ दुवै अनुसार पूरै स्क्रिन ढाक्ने गरी ठूलो अक्षर */
+            font-size: clamp(3.6rem, 13.5vw, 11vh);
+            font-weight: bold;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            word-wrap: break-word;
+            display: inline;
+        }
+
+        /* टाइप गर्दा झिम्किने कर्सर (Cursor) */
+        .cursor {
+            display: inline-block;
+            width: 5px;
+            height: 0.95em;
+            background-color: #d32f2f;
+            margin-left: 6px;
+            vertical-align: middle;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
-    <!-- माथि दायाँ कुनामा देखिने सानो चिन्ह (Okay थिचेपछि मात्र देखिन्छ) -->
-    <button type="button" id="miniNoticeBtn" class="mini-notice-trigger" onclick="openNoticeModal()" title="सन्देश हेर्नुहोस्">💌</button>
-
-    <!-- स्टिकी हुने भाग (प्रोफाइल र ट्याब बटनहरू) -->
-    <div class="sticky-wrapper">
-        <div class="header">
-            <img src="4870.png" alt="Logo">
-            <h1>मनको भावना</h1>
-        </div>
-
-        <div class="tab-container">
-            <button class="tab-btn active" id="btn-a" onclick="scrollToPanel(0)">A-Side (पुरानो)</button>
-            <button class="tab-btn" id="btn-b" onclick="scrollToPanel(1)">B-Side (नयाँ)</button>
-        </div>
-    </div>
-
-    <!-- बायाँ-दायाँ स्वाइप गर्न र स्क्रोल गर्न मिल्ने कन्टेनर -->
-    <div class="swipe-container" id="swipeContainer">
-        
-        <!-- A-Side (पुराना फोल्डरहरू) -->
-        <div class="side-panel" id="panel-a">
-            <a href="anusthan.html" class="diary-card">
-                <h2>169 अनुष्ठान लेख</h2>
-                <p>Tap here to read.</p>
-            </a>
-
-            <a href="adhura.html" class="diary-card">
-                <h2>मेरो अधुरा शब्दहरू</h2>
-                <p>Tap here to read.</p>
-            </a>
-
-            <a href="bayan.html" class="diary-card">
-                <h2>तिम्रो बयान</h2>
-                <p>Tap here to read.</p>
-            </a>
-            
-            <a href="birthday.html" class="diary-card">
-                <h2>Happy Birthday</h2>
-                <p>Tap here to read.</p>
-            </a>
-
-            <a href="photo.html" class="diary-card video-btn">
-                <h2>fav pic</h2>
-                <p>Tap here to view.</p>
-            </a>
-
-            <a href="video.html" class="diary-card video-btn">
-                <h2>video section</h2>
-                <p>Tap here to view.</p>
-            </a>
-        </div>
-
-        <!-- B-Side (नयाँ फोल्डरहरू) -->
-        <div class="side-panel" id="panel-b">
-            <a href="Jimal.html" class="diary-card">
-                <h2> अधुरो प्रत्यक्ष वाचा र कसम </h2>
-                <p>new update</p>
-            </a>
-
-            <a href="tihar.html" class="diary-card">
-                <h2>Sorry, thanks, congratulation</h2>
-                <p>New update</p>
-            </a>
-            
-            <a href="dashain.html" class="diary-card">
-                <h2>दशैंको शुभकामना</h2>
-                <p>old Update.</p>
-            </a>
-    
-            <a href="yui.html" class="diary-card">
-                <h2>happy monthiversary</h2>
-                <p>Old update</p>
-            </a>
-        </div> 
-
-    </div> 
-
-    <div class="footer">2026 अधिराज | सुजना श्रेष्ठको लागि</div>
-
-    <!-- बीचमा देखिने नोटिफिकेसन पपअप -->
-    <div id="customNoticeOverlay" class="notice-overlay">
-        <div id="customNoticeBox" class="notice-box">
-            <div class="notice-header">NOTICE. 01:38 AM</div>
-            <div class="notice-body">
-                <p>तिमीलाई नै धेरै याद गर्दै थिए । मैले पुराना WhatsApp को chat सबै पढ्दै थिए र गल्ती मेरो नै छ। मलाई खाली अनावश्यक कुराले तिमीलाई disturb गर्दा रहेछु । i am extremely sorry . दोहोरिया हाम्रो कुरा नहोस् । तर मेरो सबै गल्तीको लागि माफी चाहन्छु। 🥹</p>
-            </div>
-            <div class="notice-footer">
-                <button type="button" class="notice-ok-btn" onclick="closeNoticeModal()">Okay</button>
-            </div>
+    <div class="fullscreen-box">
+        <div>
+            <span id="typed-output" class="typing-text"></span><span class="cursor" id="cursor"></span>
         </div>
     </div>
 
     <script>
-        const container = document.getElementById('swipeContainer');
-        const btnA = document.getElementById('btn-a');
-        const btnB = document.getElementById('btn-b');
+        const message = "THANKS YOU FOR EVERYTHING AND GOODBYE";
+        const output = document.getElementById("typed-output");
+        let index = 0;
 
-        // ट्याब क्लिक गर्दा सम्बन्धित साइडमा स्मूथ स्क्रोल हुने
-        function scrollToPanel(index) {
-            const panelWidth = container.clientWidth;
-            container.scrollTo({
-                left: index * panelWidth,
-                behavior: 'smooth'
-            });
-        }
-
-        // स्क्रोल वा स्वाइप गर्दा ट्याबको बटनहरू अटोमेटिक अपडेट हुने
-        container.addEventListener('scroll', () => {
-            const scrollPosition = container.scrollLeft;
-            const panelWidth = container.clientWidth;
-            const currentIndex = Math.round(scrollPosition / panelWidth);
-
-            if (currentIndex === 0) {
-                btnA.classList.add('active');
-                btnB.classList.remove('active');
-            } else {
-                btnB.classList.add('active');
-                btnA.classList.remove('active');
+        function typeEffect() {
+            if (index < message.length) {
+                output.textContent += message.charAt(index);
+                index++;
+                // टाइप गर्ने गति (९० मिलिसेकेन्ड प्रति अक्षर)
+                setTimeout(typeEffect, 90);
             }
-        });
-
-        // नोटिफिकेसन स्टेट (Okay थिचेपछि फेरि खोल्दा बीचमा नआउने)
-        const NOTICE_STATE_KEY = 'adhiraj_home_notice_v2';
-        const overlay = document.getElementById('customNoticeOverlay');
-        const box = document.getElementById('customNoticeBox');
-        const miniBtn = document.getElementById('miniNoticeBtn');
-
-        window.addEventListener('DOMContentLoaded', () => {
-            if (localStorage.getItem(NOTICE_STATE_KEY) === 'minimized') {
-                overlay.classList.add('hidden');
-                miniBtn.classList.add('visible');
-            }
-        });
-
-        function closeNoticeModal() {
-            localStorage.setItem(NOTICE_STATE_KEY, 'minimized');
-            box.classList.remove('opening');
-            box.classList.add('zoom-to-corner');
-            overlay.classList.add('fading');
-
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                overlay.classList.remove('fading');
-                box.classList.remove('zoom-to-corner');
-                miniBtn.classList.add('visible');
-            }, 480);
         }
 
-        function openNoticeModal() {
-            overlay.classList.remove('hidden', 'fading');
-            box.classList.remove('zoom-to-corner', 'opening');
-            void box.offsetWidth; // एनिमेसन रिसेट गर्न
-            box.classList.add('opening');
-        }
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(typeEffect, 350);
+        });
     </script>
+
 </body>
 </html>
-
